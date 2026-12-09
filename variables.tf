@@ -5,11 +5,18 @@ Required:
     - destination
 Optional:
     - region
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     destination = string
     region      = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
